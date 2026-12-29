@@ -1,200 +1,865 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GoalFinding | Find Your Direction</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoalFinder | Find Your Direction</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap');
+
+:root {
+    --bg: #f7f6f2;
+    --ink: #30313b;
+    --muted: #777788;
+    --purple: #bdb3ec;
+    --lavender: #e9e4fa;
+    --mint: #c6e3d8;
+    --yellow: #f5dfaa;
+    --white: #ffffff;
+    --border: #e9e6ed;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background:
+        radial-gradient(circle at 10% 10%, #e9e4fa 0, transparent 30%),
+        radial-gradient(circle at 90% 40%, #dcefe6 0, transparent 30%),
+        var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+.navbar {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Nunito', sans-serif;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #9585d5;
+}
+
+.nav-tag {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 35px auto 70px;
+    padding: 0 20px;
+}
+
+.welcome {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.welcome .eyebrow {
+    display: inline-block;
+    background: #ebe6fa;
+    color: #7162a9;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.welcome h1 {
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(34px, 6vw, 52px);
+    line-height: 1.12;
+    margin-bottom: 15px;
+    letter-spacing: -1.5px;
+}
+
+.welcome p {
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 510px;
+    margin: auto;
+}
+
+.generator, .results {
+    background: rgba(255,255,255,0.88);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 27px;
+    padding: clamp(22px, 5vw, 38px);
+    box-shadow: 0 15px 50px rgba(70,60,110,0.07);
+}
+
+.generator h2, .results h2 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.section-description {
+    color: var(--muted);
+    margin-bottom: 28px;
+    font-size: 14px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: #fbfafc;
+    color: var(--ink);
+    outline: none;
+    transition: .2s;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #a99cdb;
+    box-shadow: 0 0 0 3px #e9e4fa;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.primary-btn {
+    width: 100%;
+    border: none;
+    border-radius: 14px;
+    padding: 16px;
+    background: linear-gradient(110deg, #c8baf0, #b9dcd1);
+    color: #30313b;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px #c8baf055;
+}
+
+.results {
+    display: none;
+}
+
+.results.active {
+    display: block;
+}
+
+.goal-summary {
+    background: linear-gradient(120deg, #eee9fb, #e4f2ec);
+    padding: 20px;
+    border-radius: 17px;
+    margin: 20px 0;
+}
+
+.goal-summary h3 {
+    font-family: 'Nunito', sans-serif;
+    margin-bottom: 8px;
+}
+
+.goal-summary p {
+    color: #666579;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.stat {
+    background: #f7f6f9;
+    padding: 15px 10px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 20px;
+    font-family: 'Nunito', sans-serif;
+}
+
+.stat span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.progress-area {
+    margin: 24px 0;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.progress-track {
+    height: 10px;
+    background: #eeedf2;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #b6a7e8, #a9d7c5);
+    border-radius: 20px;
+    transition: width .3s;
+}
+
+.steps-heading {
+    font-family: 'Nunito', sans-serif;
+    font-size: 21px;
+    margin: 28px 0 15px;
+}
+
+.step-card {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    margin-bottom: 12px;
+    background: white;
+    transition: .2s;
+}
+
+.step-card.completed {
+    background: #f2f8f4;
+    border-color: #c8e3d5;
+}
+
+.step-check {
+    width: 21px;
+    height: 21px;
+    accent-color: #8dbaaa;
+    flex-shrink: 0;
+    margin-top: 3px;
+    cursor: pointer;
+}
+
+.step-content {
+    flex: 1;
+}
+
+.step-content h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.step-card.completed h3 {
+    text-decoration: line-through;
+    color: #8c9990;
+}
+
+.step-content p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.step-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+}
+
+.step-meta span {
+    background: #f0edf8;
+    color: #726b91;
+    font-size: 11px;
+    padding: 5px 9px;
+    border-radius: 20px;
+}
+
+.tip {
+    background: #fff8e9;
+    border-radius: 15px;
+    padding: 17px;
+    margin: 22px 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.secondary-btn {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: white;
+    padding: 14px;
+    border-radius: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.secondary-btn:hover {
+    background: #f7f5fb;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width: 600px) {
+    .nav-tag {
+        display: none;
+    }
+
+    .stats {
+        gap: 6px;
+    }
+
+    .stat strong {
+        font-size: 17px;
+    }
+
+    .step-card {
+        padding: 15px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header class="navbar">
-        <div class="logo">GoalFinding</div>
-        <p>Find your direction. Build your future.</p>
-    </header>
+<header class="navbar">
+    <div class="logo">GoalFinder<span>.</span></div>
+    <div class="nav-tag">A little help for big ambitions ✳</div>
+</header>
 
-    <main class="container">
+<main class="container">
 
-        <section class="welcome">
-            <h1>Turn Your Goals Into a Plan.</h1>
-            <p>
-                Whatever you're working toward, GoalFinding helps you
-                turn your ideas into practical steps!.
-            </p>
-        </section>
+<section class="welcome">
+    <div class="eyebrow">YOUR PERSONAL GOAL PLANNER</div>
+    <h1>Big goals.<br>Little steps.</h1>
+    <p>
+        Tell us what you're dreaming of.
+        We'll help you turn it into a realistic,
+        personalized action plan.
+    </p>
+</section>
 
-        <section class="generator">
+<section class="generator" id="generator">
 
-            <h2>Let's Find Your Direction</h2>
-            <p>Tell us a little about what you hope to accomplish.</p>
+    <h2>Let's find your direction ✨</h2>
+    <p class="section-description">
+        Tell us a little about what you want to accomplish.
+    </p>
 
-            <form id="goalForm">
+    <form id="goalForm">
 
-                <label for="goal">What's your goal?</label>
-                <textarea
-                    id="goal"
-                    placeholder="Example: I want to start my own clothing business..."
-                    required
-                ></textarea>
+        <div class="form-group">
+            <label for="goal">What's your goal?</label>
+            <textarea
+                id="goal"
+                placeholder="Example: I want to start my own business..."
+                required
+                maxlength="500"
+            ></textarea>
+        </div>
 
-                <label for="category">Choose your goal category</label>
-                <select id="category" required>
-                    <option value="">Select a category</option>
-                    <option value="business">Starting a business</option>
-                    <option value="income">Exploring income opportunities</option>
-                    <option value="skill">Learning a new skill</option>
-                    <option value="personal">Personal development</option>
-                    <option value="project">Starting a project</option>
-                </select>
+        <div class="form-group">
+            <label for="category">Choose your goal category</label>
+            <select id="category" required>
+                <option value="">Select a category</option>
+                <option value="business">Starting a business</option>
+                <option value="income">Exploring income opportunities</option>
+                <option value="skill">Learning a new skill</option>
+                <option value="personal">Personal development</option>
+                <option value="project">Starting a project</option>
+            </select>
+        </div>
 
-                <label for="timeframe">When would you like to achieve this?</label>
-                <select id="timeframe" required>
-                    <option value="">Select a timeframe</option>
-                    <option value="1 month">Within 1 month</option>
-                    <option value="3 months">Within 3 months</option>
-                    <option value="6 months">Within 6 months</option>
-                    <option value="1 year">Within 1 year</option>
-                    <option value="flexible">I'm flexible</option>
-                </select>
+        <div class="form-group">
+            <label for="timeframe">When would you like to achieve this?</label>
+            <select id="timeframe" required>
+                <option value="">Select a timeframe</option>
+                <option value="1">Within 1 month</option>
+                <option value="3">Within 3 months</option>
+                <option value="6">Within 6 months</option>
+                <option value="12">Within 1 year</option>
+                <option value="flexible">I'm flexible</option>
+            </select>
+        </div>
 
-                <label for="hours">How much time can you dedicate each week?</label>
-                <select id="hours" required>
-                    <option value="">Select available time</option>
-                    <option value="1-3 hours">1–3 hours</option>
-                    <option value="4-7 hours">4–7 hours</option>
-                    <option value="8-12 hours">8–12 hours</option>
-                    <option value="13+ hours">13+ hours</option>
-                </select>
+        <div class="form-group">
+            <label for="hours">How much time can you dedicate each week?</label>
+            <select id="hours" required>
+                <option value="">Select available time</option>
+                <option value="2">1–3 hours</option>
+                <option value="5">4–7 hours</option>
+                <option value="10">8–12 hours</option>
+                <option value="15">13+ hours</option>
+            </select>
+            <p class="hint">We'll adjust your plan to fit your availability.</p>
+        </div>
 
-                <button type="submit">Generate My Action Plan</button>
+        <button type="submit" class="primary-btn">
+            Generate My Action Plan ↗
+        </button>
 
-            </form>
+    </form>
+</section>
 
-        </section>
+<section class="results" id="results">
 
-        <section id="results" class="results" hidden>
-            <h2>Your GoalFinding Action Plan</h2>
-            <p id="goalSummary"></p>
-            <div id="planSteps"></div>
-            <button id="resetButton" type="button">Create Another Plan</button>
-        </section>
+    <h2>Your personalized plan ✨</h2>
+    <p class="section-description">
+        Your journey starts with one small step.
+    </p>
 
-    </main>
+    <div class="goal-summary">
+        <h3>Your goal</h3>
+        <p id="goalSummary"></p>
+    </div>
 
-    <footer>
-        <p>GoalFinding by KB Generator Company</p>
-        <p>Find your direction. Build your future.</p>
-    </footer>
+    <div class="stats">
+        <div class="stat">
+            <strong id="totalSteps">6</strong>
+            <span>Total steps</span>
+        </div>
 
-    <script>
+        <div class="stat">
+            <strong id="weeklyTime">2 hrs</strong>
+            <span>Weekly commitment</span>
+        </div>
 
-        const form = document.getElementById("goalForm");
-        const results = document.getElementById("results");
+        <div class="stat">
+            <strong id="duration">4 weeks</strong>
+            <span>Target timeline</span>
+        </div>
+    </div>
 
-        const plans = {
-            business: [
-                ["Research your idea", "Explore your target audience, similar businesses, and the problem your idea solves."],
-                ["Define your business", "Decide what you will offer, who it will serve, and what makes it different."],
-                ["Build your foundation", "Choose a business name, outline your costs, and organize your initial resources."],
-                ["Create your first version", "Develop a simple version of your product or service that you can test."],
-                ["Get feedback", "Ask potential customers for honest feedback and identify improvements."],
-                ["Plan your launch", "Prepare your presentation, online presence, and launch strategy."]
-            ],
+    <div class="progress-area">
+        <div class="progress-label">
+            <span>Your progress</span>
+            <span id="progressText">0% complete</span>
+        </div>
 
-            income: [
-                ["Explore opportunities", "Research different ways to earn money that match your interests and abilities."],
-                ["Identify your strengths", "Consider what skills, knowledge, or resources you can use."],
-                ["Compare your options", "Look at the time, costs, requirements, and potential challenges of each idea."],
-                ["Choose a direction", "Select one realistic opportunity to explore further."],
-                ["Create a starting plan", "Identify the tools, knowledge, and resources needed to begin."],
-                ["Review your progress", "Evaluate what is working and what you could improve."]
-            ],
+        <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="Plan completion"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            id="progressBar"
+        >
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
 
-            skill: [
-                ["Define the skill", "Identify exactly what you want to learn and why it matters to you."],
-                ["Find learning resources", "Explore beginner courses, books, tutorials, and educational materials."],
-                ["Create a learning schedule", "Divide your learning into manageable weekly sessions."],
-                ["Practice the basics", "Focus on understanding the fundamentals before moving to advanced topics."],
-                ["Apply what you learn", "Complete a small project that allows you to use your new knowledge."],
-                ["Evaluate your progress", "Identify your strengths and the areas you want to improve."]
-            ],
+    <h3 class="steps-heading">Your action steps</h3>
 
-            personal: [
-                ["Clarify your objective", "Describe what success would look like and why this goal matters."],
-                ["Understand your starting point", "Identify what you already know, have, and can build upon."],
-                ["Break it into smaller goals", "Turn your larger objective into achievable milestones."],
-                ["Build a routine", "Create a realistic schedule that fits your everyday responsibilities."],
-                ["Track your progress", "Review your milestones and recognize the progress you make."],
-                ["Adjust your approach", "Identify obstacles and update your plan when necessary."]
-            ],
+    <div id="planSteps"></div>
 
-            project: [
-                ["Define your project", "Describe the project, its purpose, and what you want the final result to look like."],
-                ["Gather inspiration", "Research examples, ideas, and resources that can help you."],
-                ["Organize your resources", "Identify the materials, tools, knowledge, and support you need."],
-                ["Create a project timeline", "Divide the project into smaller stages with target dates."],
-                ["Build your first version", "Start developing your project and document your progress."],
-                ["Review and improve", "Evaluate your work, make improvements, and prepare the final version."]
-            ]
+    <div class="tip">
+        💡 <strong>A little reminder:</strong>
+        You don't have to finish everything at once.
+        Consistency matters more than rushing.
+    </div>
+
+    <button id="resetButton" class="primary-btn" type="button">
+        Create Another Plan ↗
+    </button>
+
+</section>
+
+</main>
+
+<footer>
+    <p>GoalFinder by The Generator Company</p>
+    <p>Find your direction. Build your future.</p>
+</footer>
+
+<script>
+
+const form = document.getElementById("goalForm");
+const generator = document.getElementById("generator");
+const results = document.getElementById("results");
+
+const plans = {
+
+    business: [
+        ["Research your idea",
+        "Explore your target audience, competitors and the problem your idea solves."],
+
+        ["Define your business",
+        "Decide what you will offer, who it will serve and what makes it different."],
+
+        ["Build your foundation",
+        "Choose a name, outline your costs and identify the resources you need."],
+
+        ["Create your first version",
+        "Develop a simple version of your product or service that you can test."],
+
+        ["Get feedback",
+        "Show your idea to potential customers and collect honest feedback."],
+
+        ["Prepare your launch",
+        "Create your online presence and plan how you will introduce your business."]
+    ],
+
+    income: [
+        ["Explore opportunities",
+        "Research ways to earn money that match your interests and abilities."],
+
+        ["Identify your strengths",
+        "Consider your skills, knowledge and resources."],
+
+        ["Compare your options",
+        "Evaluate the time, costs, requirements and challenges of each option."],
+
+        ["Choose a direction",
+        "Select one realistic opportunity to explore further."],
+
+        ["Create a starting plan",
+        "Identify the tools, knowledge and resources you need."],
+
+        ["Review your progress",
+        "Evaluate your approach and identify possible improvements."]
+    ],
+
+    skill: [
+        ["Define the skill",
+        "Identify exactly what you want to learn and why."],
+
+        ["Find learning resources",
+        "Explore beginner courses, books and educational tutorials."],
+
+        ["Create a learning schedule",
+        "Divide your learning into manageable sessions."],
+
+        ["Practice the basics",
+        "Focus on understanding the fundamentals."],
+
+        ["Apply what you learn",
+        "Complete a small project using your new knowledge."],
+
+        ["Evaluate your progress",
+        "Identify your strengths and areas for improvement."]
+    ],
+
+    personal: [
+        ["Clarify your objective",
+        "Describe what success would look like and why it matters."],
+
+        ["Understand your starting point",
+        "Identify what you already know and can build upon."],
+
+        ["Break it into smaller goals",
+        "Turn your larger objective into achievable milestones."],
+
+        ["Build a routine",
+        "Create a realistic schedule around your responsibilities."],
+
+        ["Track your progress",
+        "Review your milestones and recognize your achievements."],
+
+        ["Adjust your approach",
+        "Identify obstacles and update your plan when necessary."]
+    ],
+
+    project: [
+        ["Define your project",
+        "Describe its purpose and what you want the final result to look like."],
+
+        ["Gather inspiration",
+        "Research examples, ideas and useful resources."],
+
+        ["Organize your resources",
+        "Identify the materials, tools and knowledge you need."],
+
+        ["Create a project timeline",
+        "Divide your project into smaller stages."],
+
+        ["Build your first version",
+        "Start developing your project and document your progress."],
+
+        ["Review and improve",
+        "Evaluate your work and make improvements."]
+    ]
+};
+
+// Convert timeframe to weeks.
+function getWeeks(timeframe) {
+
+    if (timeframe === "flexible") return 12;
+
+    return Number(timeframe) * 4.33;
+}
+
+// Convert available hours into a weekly estimate.
+function getWeeklyHours(hours) {
+
+    const values = {
+        2: "1–3 hours",
+        5: "4–7 hours",
+        10: "8–12 hours",
+        15: "13+ hours"
+    };
+
+    return values[hours];
+}
+
+// Adjust task guidance based on available time.
+function getWorkload(hours) {
+
+    if (hours <= 2) {
+        return "Keep this task small. Spend around 20–40 minutes on it each week.";
+    }
+
+    if (hours <= 5) {
+        return "Divide this task into two or three manageable sessions.";
+    }
+
+    if (hours <= 10) {
+        return "You can work on this task across several focused sessions.";
+    }
+
+    return "You have room for deeper research and additional practice.";
+}
+
+// Generate personalized milestones.
+function createPlan(category, goal, timeframe, hours) {
+
+    const selectedPlan = plans[category];
+
+    const totalWeeks = getWeeks(timeframe);
+
+    return selectedPlan.map((step, index) => {
+
+        const targetWeek = Math.max(
+            1,
+            Math.ceil((totalWeeks / selectedPlan.length) * (index + 1))
+        );
+
+        return {
+            title: step[0],
+            description: step[1],
+            week: targetWeek,
+            workload: getWorkload(hours)
         };
 
-        form.addEventListener("submit", function(event) {
+    });
 
-            event.preventDefault();
+}
 
-            const goal = document.getElementById("goal").value.trim();
-            const category = document.getElementById("category").value;
-            const timeframe = document.getElementById("timeframe").value;
-            const hours = document.getElementById("hours").value;
+// Update progress.
+function updateProgress() {
 
-            if (!goal || !plans[category]) return;
+    const checkboxes = document.querySelectorAll(".step-check");
 
-            document.getElementById("goalSummary").textContent =
-                "Your goal: " + goal +
-                " | Target: " + timeframe +
-                " | Weekly availability: " + hours;
+    const completed = document.querySelectorAll(".step-check:checked").length;
 
-            const planSteps = document.getElementById("planSteps");
-            planSteps.replaceChildren();
+    const total = checkboxes.length;
 
-            plans[category].forEach(function(step, index) {
+    const percentage = total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
 
-                const card = document.createElement("article");
-                card.className = "step-card";
+    document.getElementById("progressFill").style.width =
+        percentage + "%";
 
-                const heading = document.createElement("h3");
-                heading.textContent = "Step " + (index + 1) + ": " + step[0];
+    document.getElementById("progressText").textContent =
+        percentage + "% complete";
 
-                const description = document.createElement("p");
-                description.textContent = step[1];
+    document.getElementById("progressBar").setAttribute(
+        "aria-valuenow",
+        percentage
+    );
 
-                card.appendChild(heading);
-                card.appendChild(description);
+}
 
-                planSteps.appendChild(card);
+// Display the plan.
+function displayPlan(goal, category, timeframe, hours) {
 
-            });
+    const plan = createPlan(category, goal, timeframe, hours);
 
-            form.closest(".generator").hidden = true;
-            results.hidden = false;
+    document.getElementById("goalSummary").textContent =
+        goal;
 
-            results.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("totalSteps").textContent =
+        plan.length;
+
+    document.getElementById("weeklyTime").textContent =
+        hours + " hrs";
+
+    const durationText = timeframe === "flexible"
+        ? "Flexible"
+        : timeframe + " months";
+
+    document.getElementById("duration").textContent =
+        durationText;
+
+    const planSteps = document.getElementById("planSteps");
+
+    planSteps.replaceChildren();
+
+    plan.forEach(function(step, index) {
+
+        const card = document.createElement("article");
+        card.className = "step-card";
+
+        const checkbox = document.createElement("input");
+
+        checkbox.type = "checkbox";
+        checkbox.className = "step-check";
+        checkbox.setAttribute(
+            "aria-label",
+            "Complete step " + (index + 1)
+        );
+
+        checkbox.addEventListener("change", function() {
+
+            card.classList.toggle("completed", checkbox.checked);
+
+            updateProgress();
 
         });
 
-        document.getElementById("resetButton").addEventListener("click", function() {
+        const content = document.createElement("div");
+        content.className = "step-content";
 
-            form.reset();
+        const heading = document.createElement("h3");
 
-            results.hidden = true;
-            form.closest(".generator").hidden = false;
+        heading.textContent =
+            "Step " + (index + 1) + ": " + step.title;
 
-            window.scrollTo({ top: 0, behavior: "smooth" });
+        const description = document.createElement("p");
 
-        });
+        description.textContent = step.description;
 
-    </script>
+        const workload = document.createElement("div");
+        workload.className = "step-meta";
+
+        const weekLabel = document.createElement("span");
+        weekLabel.textContent = "Target: Week " + step.week;
+
+        const timeLabel = document.createElement("span");
+        timeLabel.textContent = step.workload;
+
+        workload.appendChild(weekLabel);
+        workload.appendChild(timeLabel);
+
+        content.appendChild(heading);
+        content.appendChild(description);
+        content.appendChild(workload);
+
+        card.appendChild(checkbox);
+        card.appendChild(content);
+
+        planSteps.appendChild(card);
+
+    });
+
+    updateProgress();
+
+}
+
+// Submit form.
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const goal = document.getElementById("goal").value.trim();
+    const category = document.getElementById("category").value;
+    const timeframe = document.getElementById("timeframe").value;
+    const hours = Number(document.getElementById("hours").value);
+
+    if (!goal || !plans[category] || !timeframe || !hours) {
+        return;
+    }
+
+    displayPlan(goal, category, timeframe, hours);
+
+    generator.hidden = true;
+
+    results.classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+// Reset form.
+document.getElementById("resetButton").addEventListener("click", function() {
+
+    form.reset();
+
+    results.classList.remove("active");
+
+    generator.hidden = false;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+</script>
 
 </body>
 </html>
