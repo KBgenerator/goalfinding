@@ -18,7 +18,7 @@ const openai = new OpenAI({
 });
 
 app.use(express.json({ limit: "20kb" }));
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(__dirname));
 
 /* CHECK THAT THE AI GENERATED A USEFUL, DISTINCT PLAN */
 function validatePlan(plan, expectedWeeks) {
