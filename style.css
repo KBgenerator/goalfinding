@@ -61,3 +61,7 @@ button:hover {
     background-position: center;
     background-repeat: no-repeat;
 }
+
+.welcome-description {
+  color: #A58BC7;
+}
