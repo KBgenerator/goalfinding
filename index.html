@@ -560,607 +560,216 @@ footer {
 </footer>
 
 <script>
+
 const $ = id => document.getElementById(id);
 
-/* FREE RESOURCE LIBRARY */
+let currentPlan = null;
 
-const resources = {
-language:[
-["Duolingo","https://www.duolingo.com/","Vocabulary and basic practice."],
-["Loecsen","https://www.loecsen.com/","Beginner lessons with audio."],
-["Forvo","https://forvo.com/","Native speaker pronunciation."],
-["Anki","https://apps.ankiweb.net/","Spaced repetition flashcards."]
-],
-coding:[
-["freeCodeCamp","https://www.freecodecamp.org/learn/","Free coding lessons and projects."],
-["MDN Web Docs","https://developer.mozilla.org/en-US/docs/Learn","HTML, CSS and JavaScript guides."],
-["The Odin Project","https://www.theodinproject.com/","Project-based web development."],
-["GitHub Skills","https://skills.github.com/","GitHub learning resources."]
-],
-design:[
-["Canva Design School","https://www.canva.com/designschool/","Design lessons."],
-["Figma Learn","https://help.figma.com/","Interface design tutorials."],
-["Google Fonts","https://fonts.google.com/","Typography resources."],
-["Coolors","https://coolors.co/","Color palette creation."]
-],
-business:[
-["Y Combinator Library","https://www.ycombinator.com/library","Startup education."],
-["Google Trends","https://trends.google.com/","Research market interest."],
-["HubSpot Academy","https://academy.hubspot.com/","Free marketing courses."],
-["Google Forms","https://forms.google.com/","Collect customer feedback."]
-],
-study:[
-["Khan Academy","https://www.khanacademy.org/","Free academic lessons."],
-["Anki","https://apps.ankiweb.net/","Memory and flashcards."],
-["Learning Scientists","https://www.learningscientists.org/","Study strategies."],
-["Google Scholar","https://scholar.google.com/","Academic research."]
-],
-project:[
-["Notion","https://www.notion.so/","Organize projects."],
-["Trello","https://trello.com/","Project management."],
-["Canva","https://www.canva.com/","Create project visuals."],
-["Google Forms","https://forms.google.com/","Collect feedback."]
-],
-other:[
-["OpenLearn","https://www.open.edu/openlearn/","Free courses."],
-["Khan Academy","https://www.khanacademy.org/","Free learning."],
-["MIT OpenCourseWare","https://ocw.mit.edu/","University course materials."],
-["Notion","https://www.notion.so/","Organize your learning."]
-]
-};
-
-/* DIFFERENT CURRICULUM FOR EACH LEVEL */
-
-const curriculum = {
-
-language: {
-beginner:[
-["Learn the writing system","Learn the alphabet and recognize basic characters."],
-["Practice pronunciation","Connect letters with their sounds."],
-["Learn greetings","Practice introductions and polite expressions."],
-["Build vocabulary","Learn numbers, days, food and everyday words."],
-["Create simple sentences","Learn basic sentence structure."],
-["Ask simple questions","Practice basic question words."],
-["Train listening","Listen to short beginner audio."],
-["Practice speaking","Record a short self-introduction."],
-["Read short texts","Practice reading signs and simple messages."],
-["Practice writing","Write a short paragraph."],
-["Use real-life scenarios","Practice ordering or asking directions."],
-["Complete a beginner challenge","Combine all four language skills."]
-],
-intermediate:[
-["Assess your current skills","Test reading, listening, speaking and writing."],
-["Fix grammar weaknesses","Identify and correct recurring mistakes."],
-["Expand vocabulary","Learn words related to your personal interests."],
-["Improve listening","Understand natural-speed conversations."],
-["Develop speaking fluency","Give longer answers without a script."],
-["Read authentic content","Read articles and understand context."],
-["Improve writing","Write structured paragraphs."],
-["Practice spontaneous conversation","Respond to unexpected questions."],
-["Learn language nuance","Compare formal and informal expressions."],
-["Summarize content","Summarize longer audio or reading material."],
-["Complete a practical task","Use the language in a realistic situation."],
-["Reassess your skills","Identify remaining weaknesses."]
-],
-advanced:[
-["Set an advanced target","Choose a demanding speaking or writing objective."],
-["Assess precision","Review complex grammar and pronunciation."],
-["Build specialized vocabulary","Study professional or academic terminology."],
-["Analyze authentic material","Study advanced articles and interviews."],
-["Develop argumentation","Present and defend complex opinions."],
-["Refine writing style","Improve clarity, tone and precision."],
-["Study idioms and nuance","Understand expressions in context."],
-["Understand fast speech","Listen to multiple speakers."],
-["Produce extended work","Create an essay or presentation."],
-["Edit for naturalness","Refine word choice and flow."],
-["Complete an advanced simulation","Perform your target task."],
-["Evaluate mastery","Choose your next specialization."]
-]
-},
-
-coding:{
-beginner:[
-["Understand programming","Run your first simple program."],
-["Learn variables","Store and use different types of data."],
-["Understand conditions","Practice if and else statements."],
-["Learn loops","Repeat actions using loops."],
-["Create functions","Build reusable code."],
-["Learn HTML","Create a basic webpage."],
-["Learn CSS","Style your webpage."],
-["Add JavaScript","Create simple interactions."],
-["Build a mini project","Combine your new skills."],
-["Learn debugging","Find and fix errors."],
-["Publish your project","Share your work."],
-["Improve your project","Review and add improvements."]
-],
-intermediate:[
-["Assess your coding skills","Build a small project to identify weaknesses."],
-["Improve problem solving","Break complex problems into functions."],
-["Work with APIs","Retrieve and process external data."],
-["Organize your code","Use modules and clear structure."],
-["Build a useful feature","Implement a real feature."],
-["Debug systematically","Identify and fix difficult errors."],
-["Learn version control","Practice Git and GitHub."],
-["Store information","Implement basic data persistence."],
-["Test your application","Check normal and edge cases."],
-["Improve usability","Review accessibility and responsiveness."],
-["Deploy your project","Publish a complete working application."],
-["Review architecture","Refactor and improve your code."]
-],
-advanced:[
-["Define a technical challenge","Choose a complex project."],
-["Plan architecture","Compare technical approaches."],
-["Design data flows","Plan validation and error handling."],
-["Build a complex feature","Implement the hardest component."],
-["Optimize performance","Find and improve bottlenecks."],
-["Improve automated testing","Create meaningful tests."],
-["Review security","Check validation and data protection."],
-["Refactor your code","Improve maintainability."],
-["Integrate external services","Build a reliable integration."],
-["Conduct code review","Identify and resolve weaknesses."],
-["Deploy and monitor","Test your application in production."],
-["Present your work","Explain technical decisions."]
-]
-},
-
-design:{
-beginner:[
-["Learn design principles","Understand contrast, alignment and hierarchy."],
-["Explore typography","Practice font pairing."],
-["Learn color theory","Create a color palette."],
-["Practice layout","Understand spacing and alignment."],
-["Recreate a reference","Study an existing design."],
-["Learn design tools","Practice basic tools and features."],
-["Create your first design","Make an original graphic."],
-["Improve hierarchy","Make information easier to understand."],
-["Create another format","Adapt your design."],
-["Collect feedback","Ask for constructive opinions."],
-["Revise your design","Improve details."],
-["Build a mini portfolio","Present your best work."]
-],
-intermediate:[
-["Audit your design skills","Review your existing work."],
-["Improve typography systems","Build a consistent type scale."],
-["Create a design system","Define colors and components."],
-["Research your audience","Understand the intended users."],
-["Develop a design concept","Create a complete visual direction."],
-["Improve layout flow","Make information easier to navigate."],
-["Create a prototype","Build an interactive version."],
-["Collect structured feedback","Identify design weaknesses."],
-["Iterate your work","Apply improvements."],
-["Explore advanced techniques","Practice grids and components."],
-["Create a case study","Explain your design process."],
-["Polish your portfolio","Refine your best work."]
-],
-advanced:[
-["Define a professional brief","Set complex design objectives."],
-["Research users","Analyze user needs and competitors."],
-["Set design principles","Create a consistent design direction."],
-["Explore multiple concepts","Compare different solutions."],
-["Build a scalable system","Create reusable components."],
-["Prototype complex flows","Model interactions and edge cases."],
-["Validate your design","Collect structured feedback."],
-["Improve accessibility","Review inclusive design."],
-["Refine visual craft","Polish typography and details."],
-["Document design decisions","Explain your design choices."],
-["Present a case study","Show the complete process."],
-["Evaluate impact","Set your next professional goal."]
-]
-},
-
-business:{
-beginner:[
-["Understand the problem","Identify the customer and their problem."],
-["Research customers","Explore what potential customers need."],
-["Study competitors","Compare existing businesses."],
-["Choose an offer","Define your product or service."],
-["Estimate costs","List basic expenses."],
-["Ask for feedback","Talk to potential customers."],
-["Create a prototype","Make a simple sample."],
-["Explain your offer","Describe its value clearly."],
-["Test interest","Collect responses."],
-["Improve your offer","Apply feedback."],
-["Plan a small launch","Create a basic launch plan."],
-["Review your results","Decide your next step."]
-],
-intermediate:[
-["Audit your business idea","Review your assumptions."],
-["Research market segments","Choose your target customers."],
-["Analyze competitors","Compare positioning and offers."],
-["Validate demand","Test whether customers want the product."],
-["Refine positioning","Improve your value proposition."],
-["Model costs and pricing","Estimate margins and costs."],
-["Map customer journeys","Understand how customers find you."],
-["Build a minimum viable product","Create a test version."],
-["Run user testing","Collect structured feedback."],
-["Improve marketing","Test different messages."],
-["Plan a pilot","Set measurable objectives."],
-["Evaluate your evidence","Choose your next experiment."]
-],
-advanced:[
-["Set strategic objectives","Define measurable business outcomes."],
-["Analyze market structure","Evaluate competition and opportunities."],
-["Stress-test the business model","Challenge your assumptions."],
-["Develop differentiation","Define your competitive advantage."],
-["Design validation experiments","Test risky assumptions."],
-["Build an operating model","Map workflows and dependencies."],
-["Evaluate financial scenarios","Compare realistic business scenarios."],
-["Optimize acquisition","Compare customer acquisition channels."],
-["Improve retention","Identify customer experience problems."],
-["Review operational risks","Identify important business risks."],
-["Run a growth experiment","Test one growth strategy."],
-["Conduct a strategic review","Evaluate results and future decisions."]
-]
-},
-
-study:{
-beginner:[
-["Map your syllabus","List topics you need to learn."],
-["Check your knowledge","Try a diagnostic quiz."],
-["Build a routine","Create a realistic study schedule."],
-["Learn core concepts","Study one topic carefully."],
-["Practice active recall","Remember information without notes."],
-["Answer practice questions","Test your understanding."],
-["Create an error log","Record mistakes."],
-["Connect concepts","Create a concept map."],
-["Review previous topics","Use spaced repetition."],
-["Try mixed questions","Practice different question types."],
-["Take a mock test","Review your performance."],
-["Plan future revision","Identify weak areas."]
-],
-intermediate:[
-["Take a diagnostic test","Identify specific knowledge gaps."],
-["Prioritize weaknesses","Rank topics by importance."],
-["Fix misunderstandings","Relearn difficult concepts."],
-["Practice application","Apply knowledge to unfamiliar questions."],
-["Analyze mistakes","Identify why answers were wrong."],
-["Use spaced recall","Review previous material."],
-["Connect different topics","Practice combined questions."],
-["Improve explanations","Justify your answers."],
-["Practice timed questions","Improve time management."],
-["Target remaining weaknesses","Focus on difficult areas."],
-["Complete a practice test","Simulate an assessment."],
-["Review your results","Plan the next revision cycle."]
-],
-advanced:[
-["Set a performance target","Define your desired outcome."],
-["Diagnose advanced gaps","Try challenging questions."],
-["Deepen conceptual understanding","Study underlying mechanisms."],
-["Solve unfamiliar problems","Apply knowledge in new contexts."],
-["Compare solution methods","Evaluate different approaches."],
-["Analyze reasoning errors","Improve precision."],
-["Integrate complex topics","Solve combined questions."],
-["Teach difficult concepts","Explain advanced material."],
-["Practice advanced assessments","Try challenging tasks."],
-["Improve speed and accuracy","Refine your approach."],
-["Complete a full mock test","Evaluate your performance."],
-["Evaluate mastery","Identify advanced topics to improve."]
-]
-},
-
-project:{
-beginner:[
-["Define your project","Describe the final result."],
-["Find inspiration","Research examples."],
-["Break down the work","Create smaller tasks."],
-["Gather essential tools","Choose what you need."],
-["Create a first draft","Make an initial version."],
-["Build the core","Focus on the main purpose."],
-["Review your progress","Compare it with your goal."],
-["Collect feedback","Ask someone to review it."],
-["Improve one issue","Make a focused improvement."],
-["Prepare the final version","Check details."],
-["Present your project","Share your result."],
-["Reflect on the process","Record what you learned."]
-],
-intermediate:[
-["Define project scope","Clarify deliverables and limitations."],
-["Research examples","Analyze comparable projects."],
-["Create milestones","Plan dependencies and deadlines."],
-["Prototype difficult parts","Test uncertain elements."],
-["Build the main workflow","Create the core experience."],
-["Add supporting features","Complete secondary components."],
-["Test realistic scenarios","Check how the project works."],
-["Collect feedback","Ask for specific reviews."],
-["Fix major issues","Prioritize improvements."],
-["Polish and document","Improve consistency."],
-["Deliver the project","Present the completed result."],
-["Evaluate outcomes","Review your original objectives."]
-],
-advanced:[
-["Define a challenging brief","Set ambitious measurable goals."],
-["Map dependencies","Identify risks and constraints."],
-["Compare approaches","Evaluate possible solutions."],
-["Prototype uncertainties","Test risky assumptions."],
-["Build the core deliverable","Complete the main component."],
-["Integrate complex components","Connect the different parts."],
-["Validate quality","Run detailed checks."],
-["Collect expert feedback","Seek experienced reviewers."],
-["Optimize the result","Improve quality."],
-["Prepare documentation","Explain your decisions."],
-["Release the project","Present the finished work."],
-["Evaluate impact","Plan the next challenge."]
-]
-},
-
-other:{
-beginner:[
-["Understand the basics","Identify the core concepts."],
-["Find learning resources","Choose a beginner resource."],
-["Learn the foundations","Study the essential principles."],
-["Practice basic skills","Try simple exercises."],
-["Review your progress","Identify what you understand."],
-["Apply what you learned","Complete a small task."],
-["Build consistency","Create a learning routine."],
-["Practice independently","Work without following every example."],
-["Find your weaknesses","Review difficult areas."],
-["Improve your skills","Focus on weak areas."],
-["Complete a challenge","Demonstrate your learning."],
-["Review your progress","Choose your next goal."]
-],
-intermediate:[
-["Assess your current skills","Identify knowledge gaps."],
-["Choose a specialization","Focus on a relevant area."],
-["Study advanced foundations","Improve your understanding."],
-["Practice real applications","Apply your knowledge."],
-["Complete a practical task","Create something independently."],
-["Analyze your mistakes","Find recurring weaknesses."],
-["Explore advanced resources","Study deeper material."],
-["Improve efficiency","Refine your methods."],
-["Work on a challenging task","Apply multiple skills."],
-["Collect feedback","Identify improvements."],
-["Complete a major challenge","Demonstrate your ability."],
-["Review and refine","Plan your next level."]
-],
-advanced:[
-["Define a mastery objective","Set a challenging outcome."],
-["Evaluate expertise","Identify subtle weaknesses."],
-["Study advanced techniques","Explore specialist material."],
-["Practice complex applications","Solve challenging problems."],
-["Develop an original approach","Create your own solution."],
-["Review advanced work","Compare against strong examples."],
-["Improve precision","Refine your methods."],
-["Explore specialist topics","Study deeper concepts."],
-["Complete an advanced project","Demonstrate mastery."],
-["Collect expert feedback","Seek detailed critique."],
-["Polish your result","Refine the final output."],
-["Evaluate mastery","Choose your next challenge."]
-]
-}
-
-};
-
-/* GENERATE WEEKLY PLAN */
-
-function generatePlan(category,level,totalWeeks,goal) {
-
-  const stages=curriculum[category] || curriculum.other;
-  const resourceList=resources[category] || resources.other;
-  const selectedStages=stages[level];
-
-  const plan=[];
-
-  for(let i=0;i<totalWeeks;i++) {
-
-    const stageIndex=Math.min(
-      11,
-      Math.floor(i*12/totalWeeks)
-    );
-
-    const stage=selectedStages[stageIndex];
-    const resource=resourceList[stageIndex%resourceList.length];
-
-    let description=stage[1];
-
-    if(totalWeeks>12) {
-      const activities=[
-        "Study the key concepts and make concise notes.",
-        "Practice the concepts with an exercise related to your goal.",
-        "Review your mistakes and improve one weak area.",
-        "Create a small result demonstrating what you learned."
-      ];
-
-      description += " "+activities[i%4];
-    }
-
-    plan.push({
-      week:i+1,
-      title:stage[0],
-      description,
-      resource,
-      goal
-    });
-  }
-
-  return plan;
-}
-
-function updateProgress() {
-
-  const checks=[
-    ...document.querySelectorAll(".week-check")
-  ];
-
-  const completed=checks.filter(x=>x.checked).length;
-
-  const percentage=checks.length
-    ? Math.round(completed/checks.length*100)
-    : 0;
-
-  $("progressFill").style.width=percentage+"%";
-  $("progressText").textContent=percentage+"% complete";
-  $("progressBar").setAttribute("aria-valuenow",percentage);
-}
-
+/* KEEP YOUR EXISTING TIMELINE SETTINGS */
 function getWeeks(timeframe) {
-  if(timeframe==="flexible") return 12;
-  return Math.round(Number(timeframe)*52/12);
+  if (timeframe === "flexible") return 12;
+  return Math.round(Number(timeframe) * 52 / 12);
 }
 
 function getHours(hours) {
   return {
-    2:"1–3 hours",
-    5:"4–7 hours",
-    10:"8–12 hours",
-    15:"13+ hours"
+    2: "1–3 hours",
+    5: "4–7 hours",
+    10: "8–12 hours",
+    15: "13+ hours"
   }[hours];
 }
 
-function displayPlan(goal,category,level,timeframe,hours) {
+/* PROGRESS */
+function updateProgress() {
+  const checks = [...document.querySelectorAll(".week-check")];
+  const completed = checks.filter(check => check.checked).length;
 
-  const totalWeeks=getWeeks(timeframe);
+  const percentage = checks.length
+    ? Math.round(completed / checks.length * 100)
+    : 0;
 
-  const plan=generatePlan(
-    category,
-    level,
-    totalWeeks,
-    goal
-  );
+  $("progressFill").style.width = percentage + "%";
+  $("progressText").textContent = percentage + "% complete";
+  $("progressBar").setAttribute("aria-valuenow", percentage);
+}
 
-  $("goalSummary").textContent=goal;
-  $("totalWeeks").textContent=totalWeeks;
-  $("weeklyTime").textContent=getHours(hours);
+/* CREATE SAFE TEXT ELEMENTS */
+function addText(parent, tag, className, value) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  element.textContent = value || "";
+  parent.appendChild(element);
+  return element;
+}
 
-  $("levelText").textContent=
-    level.charAt(0).toUpperCase()+level.slice(1);
+/* DISPLAY THE AI ROADMAP */
+function displayPlan(data, goal, category, level, timeframe, hours) {
+  currentPlan = data;
+
+  $("goalSummary").textContent = goal;
+  $("totalWeeks").textContent = data.weeks.length;
+  $("weeklyTime").textContent = getHours(hours);
+
+  $("levelText").textContent =
+    level.charAt(0).toUpperCase() + level.slice(1);
 
   $("summaryPills").replaceChildren();
 
   [
     category,
     level,
-    timeframe==="flexible"?"Flexible":timeframe+" months",
-    "Free resources"
-  ].forEach(value=>{
-    const pill=document.createElement("span");
-    pill.className="pill";
-    pill.textContent=value.charAt(0).toUpperCase()+value.slice(1);
+    timeframe === "flexible" ? "Flexible" : timeframe + " months",
+    "AI-generated plan"
+  ].forEach(value => {
+    const pill = document.createElement("span");
+    pill.className = "pill";
+    pill.textContent =
+      value.charAt(0).toUpperCase() + value.slice(1);
     $("summaryPills").appendChild(pill);
   });
 
-  const host=$("planSteps");
+  const host = $("planSteps");
   host.replaceChildren();
 
-  plan.forEach(item=>{
+  data.weeks.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "week-card";
 
-    const card=document.createElement("article");
-    card.className="week-card";
+    const top = document.createElement("div");
+    top.className = "week-top";
 
-    const top=document.createElement("div");
-    top.className="week-top";
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.className = "week-check";
 
-    const checkbox=document.createElement("input");
-    checkbox.type="checkbox";
-    checkbox.className="week-check";
-
-    checkbox.addEventListener("change",()=>{
-      card.classList.toggle("done",checkbox.checked);
+    checkbox.addEventListener("change", () => {
+      card.classList.toggle("done", checkbox.checked);
       updateProgress();
     });
 
-    const main=document.createElement("div");
-    main.className="week-main";
+    const main = document.createElement("div");
+    main.className = "week-main";
 
-    const label=document.createElement("div");
-    label.className="week-label";
-    label.textContent="WEEK "+String(item.week).padStart(2,"0");
+    addText(
+      main,
+      "div",
+      "week-label",
+      "WEEK " + String(item.week).padStart(2, "0")
+    );
 
-    const heading=document.createElement("h3");
-    heading.textContent=item.title;
+    addText(main, "h3", "", item.title);
+    addText(main, "p", "", item.objective);
 
-    const description=document.createElement("p");
-    description.textContent=item.description;
+    top.append(checkbox, main);
 
-    main.append(label,heading,description);
-    top.append(checkbox,main);
+    const taskArea = document.createElement("div");
+    taskArea.className = "tasks";
 
-    const taskArea=document.createElement("div");
-    taskArea.className="tasks";
+    addText(taskArea, "strong", "", "What you will learn");
 
-    const list=document.createElement("ul");
+    addText(taskArea, "p", "", item.lesson);
 
-    [
-      "Work directly toward: "+item.goal,
-      "Practice and apply this week's focus.",
-      "Write down what you completed and what needs more practice."
-    ].forEach(task=>{
-      const li=document.createElement("li");
-      li.textContent=task;
-      list.appendChild(li);
+    addText(taskArea, "strong", "", "Example");
+
+    addText(taskArea, "p", "", item.example);
+
+    addText(taskArea, "strong", "", "Your tasks");
+
+    const list = document.createElement("ul");
+
+    item.tasks.forEach(task => {
+      addText(list, "li", "", task);
     });
 
     taskArea.appendChild(list);
 
-    const resourceArea=document.createElement("div");
-    resourceArea.className="resource-area";
+    addText(taskArea, "strong", "", "Practice");
 
-    const resourceTitle=document.createElement("div");
-    resourceTitle.className="resource-title";
-    resourceTitle.textContent="Free resource for this week";
+    addText(taskArea, "p", "", item.exercise);
 
-    const link=document.createElement("a");
-    link.className="resource";
-    link.href=item.resource[1];
-    link.target="_blank";
-    link.rel="noopener noreferrer";
+    addText(taskArea, "strong", "", "Check your understanding");
 
-    const info=document.createElement("span");
+    addText(taskArea, "p", "", item.checkQuestion);
 
-    const name=document.createElement("b");
-    name.textContent=item.resource[0];
-
-    const why=document.createElement("small");
-    why.textContent=item.resource[2];
-
-    const arrow=document.createElement("span");
-    arrow.textContent="↗";
-
-    info.append(name,why);
-    link.append(info,arrow);
-    resourceArea.append(resourceTitle,link);
-
-    card.append(top,taskArea,resourceArea);
-
+    card.append(top, taskArea);
     host.appendChild(card);
   });
 
   updateProgress();
 }
 
-/* FORM SUBMISSION */
-
-$("goalForm").addEventListener("submit",event=>{
-
+/* GENERATE PLAN USING THE AI BACKEND */
+$("goalForm").addEventListener("submit", async event => {
   event.preventDefault();
 
-  const goal=$("goal").value.trim();
-  const category=$("category").value;
-  const level=$("level").value;
-  const timeframe=$("timeframe").value;
-  const hours=$("hours").value;
+  const goal = $("goal").value.trim();
+  const category = $("category").value;
+  const level = $("level").value;
+  const timeframe = $("timeframe").value;
+  const hours = $("hours").value;
 
-  if(!goal||!category||!level||!timeframe||!hours) return;
+  if (!goal || !category || !level || !timeframe || !hours) return;
 
-  displayPlan(goal,category,level,timeframe,hours);
+  const button = $("goalForm").querySelector('button[type="submit"]');
+  const originalText = button.textContent;
 
-  $("generator").hidden=true;
-  $("results").classList.add("active");
+  button.disabled = true;
+  button.textContent = "Creating your personalized roadmap...";
 
-  window.scrollTo({top:0,behavior:"smooth"});
+  try {
+    const response = await fetch("/api/plan", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        goal,
+        category,
+        level,
+        timeframe,
+        hoursPerWeek: hours,
+        totalWeeks: getWeeks(timeframe)
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Could not generate your plan.");
+    }
+
+    if (!result.weeks || result.weeks.length !== getWeeks(timeframe)) {
+      throw new Error("The generated plan was incomplete. Please try again.");
+    }
+
+    displayPlan(result, goal, category, level, timeframe, hours);
+
+    $("generator").hidden = true;
+    $("results").classList.add("active");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+  } catch (error) {
+    alert(error.message || "Something went wrong. Please try again.");
+  } finally {
+    button.disabled = false;
+    button.textContent = originalText;
+  }
 });
 
 /* RESET */
-
-$("resetButton").addEventListener("click",()=>{
-
+$("resetButton").addEventListener("click", () => {
   $("goalForm").reset();
 
   $("results").classList.remove("active");
-  $("generator").hidden=false;
+  $("generator").hidden = false;
 
-  window.scrollTo({top:0,behavior:"smooth"});
+  $("planSteps").replaceChildren();
+  currentPlan = null;
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
 });
-
 </script>
 </body>
 </html>
